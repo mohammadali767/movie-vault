@@ -19,11 +19,11 @@ export default function MovieDetails({ savedIds, onToggle, }: WatchlistProps) {
         return (
             <>
                 <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
-                Movie not found
+			Movie not found
                 </h1>
 
                 <Link href="/discover">
-                Back to discover
+			Back to discover
                 </Link>
             </>
         );

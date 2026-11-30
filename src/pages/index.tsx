@@ -4,6 +4,7 @@ import MovieGrid from "../components/MovieGrid";
 import { movies } from "../data/movies";
 
 export default function Home({ savedIds, onToggle, }: WatchlistProps) {
+
   const featuredMovies = movies.slice(0, 3);
 
   return (

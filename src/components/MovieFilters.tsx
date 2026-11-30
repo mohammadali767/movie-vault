@@ -3,10 +3,11 @@ import type { Filters } from '../types';
 type MovieFiltersProps = { 
     filters: Filters; 
     onChange: (filters: Filters) => void; 
-    genres: string[]; years: number[];
+    genres: string[]; 
+    years: number[];
 }
 
-export default function MovieFilters({ filters,onChange,genres,years}: MovieFiltersProps){
+export default function MovieFilters({ filters,onChange,genres,years }: MovieFiltersProps){
 
     const update= (key: keyof Filters, value: string) => {
         onChange({ 
@@ -71,9 +72,8 @@ export default function MovieFilters({ filters,onChange,genres,years}: MovieFilt
                 </select>
             </label>
 
-            <button className="rounded-lg bg-amber-400 px-4 py-2.5 font-bold 
-            text-slate-900 hover:bg-amber-300 aria-pressed:bg-slate-600 
-            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" 
+            <button className="rounded-lg bg-amber-400 px-4 py-2.5 font-bold text-slate-900 
+	    hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" 
             onClick={()=> onChange({ query:"", genre:"", year:"", rating:"0" })}>
                 Reset
             </button>

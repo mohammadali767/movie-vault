@@ -11,11 +11,14 @@ export default function App({ Component, pageProps }: AppProps) {
 
   // load saved data when the application starts
   useEffect(() => {
+    // for phase 1 we will use localStorage as the database
     try {
       const storedData = localStorage.getItem("movie-vault");
 
       if (storedData) {
         const stored = JSON.parse(storedData);
+
+	// we have to be careful of malformed data
 
         if (Array.isArray(stored.savedIds)) {
           const validIds = stored.savedIds.filter((id: unknown): id is number => typeof id === "number");
@@ -40,6 +43,8 @@ export default function App({ Component, pageProps }: AppProps) {
 
   // save data whenever the watchlist or profile changes
   useEffect(() => {
+    // for phase 1 we will use localStorage as the database
+
     if (!ready) {
       return;
     }

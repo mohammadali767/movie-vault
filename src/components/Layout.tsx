@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
-export default function Layout({ children,savedCount }: { children: ReactNode; savedCount: number }){
+type LayoutProps = { children: ReactNode; savedCount: number };
+
+export default function Layout({ children,savedCount }: LayoutProps){
     return (
         <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100 leading-relaxed">
             <Navbar savedCount={savedCount}/>
