@@ -6,6 +6,9 @@ type ProfileFormProps = {
   onSave: (profile: Profile) => void;
 }
 
+// Note that for phase 1, we will not due much form validation
+// form validation and auth would be implemented for subsequant phases
+
 export default function ProfileForm({ profile, onSave, }: ProfileFormProps) {
     const [ name, setName ] = useState(profile?.name ?? "");
     const [ email, setEmail ] = useState(profile?.email ?? "");
