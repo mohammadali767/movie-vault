@@ -1,46 +1,77 @@
-import type { AccountProps } from "../types";
-import ProfileForm from "../components/ProfileForm";
+import type { AccountProps } from '../types';
+import { useState } from 'react';
+import ProfileForm from '../components/ProfileForm';
+import PageSection from '../components/PageSection';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
-export default function Account({ profile, onSaveProfile, onDeleteAccount, }: AccountProps) {
+export default function Account({ profile, onSaveProfile, onDeleteAccount, }: AccountProps){
+
+    const [ showDialog, setShowDialog ] = useState(false);
+    const [ formKey, setFormKey ] = useState(0); // used to reset the state for the ProfileComponent
+
     const handleDeleteAccount = () => {
-        // TODO: add a dialog pop here instead of window.confirm
-        const confirmed = window.confirm("Delete your local profile and watchlist?" );
-
-        if (confirmed) {
-            onDeleteAccount();
-        }
+        onDeleteAccount();
+        setShowDialog(false);
+        setFormKey(previousKey => previousKey + 1);
     }
 
-  const profileKey = profile ? `${profile.name}:${profile.email}` : "new";
+    return (
+        <>
+            <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
+                My account
+            </h1>
 
-  return (
-    <>
-        <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
-            My account
-        </h1>
+            <p className="text-slate-300">
+                Manage your local profile. Your information is saved
+                in this browser.
+            </p>
 
-        <p>
-            Manage your profile 
-        </p>
+            <PageSection>
+                <PageSection.Header>
+                    <h2 className="text-xl font-semibold">
+                        Profile information
+                    </h2>
+                </PageSection.Header>
 
-        <ProfileForm key={profileKey} profile={profile} onSave={onSaveProfile} />
+                <PageSection.Body>
+                    <ProfileForm
+                        key={formKey}
+                        profile={profile}
+                        onSave={onSaveProfile}
+                    />
+                </PageSection.Body>
+            </PageSection>
 
-        {profile && (
-            <section className="mt-8 space-y-3 border-t border-slate-600 pt-4">
-                <h2 className="text-xl font-semibold">
-                    Delete account
-                </h2>
+            {
+                profile && (
+                    <PageSection>
+                        <PageSection.Header>
+                            <h2 className="text-xl font-semibold">
+                                Delete account
+                            </h2>
+                        </PageSection.Header>
 
-                <p>
-                    This clears your local profile and saved movies.
-                </p>
+                        <PageSection.Body>
+                            <p>
+                                This clears your local profile and saved movies.
+                            </p>
 
-                <button type="button" onClick={handleDeleteAccount}
-                className="rounded-lg bg-red-700 px-4 py-2.5 font-bold text-white hover:bg-red-600">
-                    Delete account
-                </button>
-            </section>
-        )}
-    </>
-  );
+                            <div>
+                                <button type="button" className="cursor-pointer rounded-lg bg-red-700 px-4 py-2.5 
+                                font-bold text-white hover:bg-red-600" onClick={() => setShowDialog(true)}>
+                                    Delete account
+                                </button>
+                            </div>
+                        </PageSection.Body>
+                    </PageSection>
+                )
+            }
+
+            {
+                showDialog && (
+                    <ConfirmDialog onCancel={() => setShowDialog(false)} onConfirm={handleDeleteAccount}/>
+                )
+            }
+        </>
+    );
 }
