@@ -1,7 +1,7 @@
 import type { Movie, WatchlistProps } from "../types";
 import MovieCard from "./MovieCard";
 
-type MovieGridProps = WatchlistProps & {
+type MovieGridProps = Pick<WatchlistProps, 'savedIds' | 'onToggle'> & {
   movies: Movie[];
 }
 
