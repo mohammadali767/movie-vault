@@ -6,7 +6,7 @@ import Layout from "../components/Layout";
 import "../styles/globals.css";
 
 export default function App({ Component, pageProps }: AppProps){
-    const [ savedIds, setSavedIds ] = useState<number[]>([]);
+    const [ savedIds, setSavedIds ] = useState<number[]>([]); // used to save movie ids
     const [ profile, setProfile ] = useState<Profile | null>(null);
     const [ ready, setReady ] = useState(false);
 
