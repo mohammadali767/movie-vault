@@ -25,7 +25,7 @@ export default function ConfirmDialog({ onCancel, onConfirm }: ConfirmDialogProp
         }} className="m-auto w-[90%] max-w-md rounded-xl border border-slate-600 bg-slate-800 
         p-6 text-slate-100 backdrop:bg-black/70">
             <h2 id="delete-title" className="text-xl font-bold">
-                Delete local profile?
+                Delete profile?
             </h2>
 
             <p className="my-4">
