@@ -6,7 +6,7 @@ import WatchlistButton from './WatchlistButton';
 type MovieCardProps = {
     movie: Movie;
     saved: boolean;
-    onToggle: (id: number) => void;
+    onToggle: (movie: Movie) => void;
 }
 
 export default function MovieCard({ movie, saved, onToggle }: MovieCardProps){
@@ -26,7 +26,7 @@ export default function MovieCard({ movie, saved, onToggle }: MovieCardProps){
                 </h2>
 
                 <p className="text-slate-300">
-                    {movie.year} · {movie.genre}
+                    {movie.year ?? "Unknown year"} · {movie.genre}
                 </p>
 
                 <p className="text-amber-400">
@@ -34,7 +34,7 @@ export default function MovieCard({ movie, saved, onToggle }: MovieCardProps){
                 </p>
 
                 <div className="mt-auto pt-2">
-                    <WatchlistButton saved={saved} onToggle={() => onToggle(movie.id)}/>
+                    <WatchlistButton saved={saved} onToggle={() => onToggle(movie)}/>
                 </div>
             </div>
         </article>
