@@ -1,10 +1,11 @@
 import type { WatchlistProps } from "../types";
 import Link from "next/link";
 import MovieGrid from "../components/MovieGrid";
-import { movies } from "../data/movies";
+import { getMovies } from "../data/movieService";
 
-export default function Watchlist({ savedIds, onToggle, }: WatchlistProps) {
-    const savedMovies = movies.filter((movie) =>
+export default function Watchlist({ savedIds, onToggle }: WatchlistProps){
+
+    const savedMovies = getMovies().filter(movie =>
         savedIds.includes(movie.id)
     );
 
@@ -18,17 +19,21 @@ export default function Watchlist({ savedIds, onToggle, }: WatchlistProps) {
                 {savedMovies.length} saved movies
             </p>
 
-            {savedMovies.length > 0 ? (
-                <MovieGrid movies={savedMovies} savedIds={savedIds} onToggle={onToggle}/>
-            ) : (
+            {
+                savedMovies.length > 0 ? (
+                    <MovieGrid movies={savedMovies} savedIds={savedIds} onToggle={onToggle}/>
+                ) : (
                     <p>
                         Your watchlist is empty.{" "}
+
                         <Link href="/discover" className="text-amber-400 hover:underline">
                             Discover movies
-                        </Link>{" "}
-                        to add some.
+                        </Link>
+
+                        {" "}to add some.
                     </p>
-            )}
+                )
+            }
         </>
     );
 }
