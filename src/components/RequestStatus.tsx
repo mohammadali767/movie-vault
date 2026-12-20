@@ -1,12 +1,14 @@
-
-type RequestStatusProps = { 
-    loading: boolean; 
-    error: string; 
-    onRetry: () => void 
+type RequestStatusProps = {
+    loading: boolean;
+    error: string;
+    onRetry: () => void
 };
+
 
 export default function RequestStatus({ loading, error, onRetry }: RequestStatusProps){
     
+    // shows loading or error feedback and let the parent retry its request
+
     if (loading){
          return (
             <p role="status">
@@ -25,7 +27,7 @@ export default function RequestStatus({ loading, error, onRetry }: RequestStatus
                 { error }
             </p>
 
-            <button type="button" onClick={onRetry} className="text-amber-400 hover:underline">
+            <button type="button" className="text-amber-400 hover:underline" onClick={ onRetry }>
                 Try again
             </button>
         </div>

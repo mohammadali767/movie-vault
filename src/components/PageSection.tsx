@@ -1,8 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-// This file implements a simple compound component pattern
-// sugin the PageSection, Header, and Body components that are
-// in this file
+// Compose sections from a shared container, header and body
 
 type SectionProps = {
     children: ReactNode;
@@ -11,7 +9,7 @@ type SectionProps = {
 function Header({ children }: SectionProps){
     return (
         <header className="mb-4">
-            {children}
+            { children }
         </header>
     );
 }
@@ -19,7 +17,7 @@ function Header({ children }: SectionProps){
 function Body({ children }: SectionProps){
     return (
         <div className="flex flex-col gap-4">
-            {children}
+            { children }
         </div>
     );
 }
@@ -27,11 +25,11 @@ function Body({ children }: SectionProps){
 export default function PageSection({ children }: SectionProps){
     return (
         <section className="rounded-xl border border-slate-700 bg-slate-800 p-5 sm:p-8">
-            {children}
+            { children }
         </section>
     );
 }
 
-// Compound component pattern
+// expose the subcomponents through PageSection for consistent composition
 PageSection.Header = Header;
 PageSection.Body = Body;

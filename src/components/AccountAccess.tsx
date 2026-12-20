@@ -1,4 +1,3 @@
-
 import { useState, type SubmitEvent } from "react";
 import type { AccountProps } from "../types";
 
@@ -13,7 +12,9 @@ export default function AccountAccess({ onRegister, onSignIn }: AccountAccessPro
     function handleSubmit(event: SubmitEvent<HTMLFormElement>){
         event.preventDefault();
 
-        let result;
+        // both modes use the callbacks provided by the shared application state
+
+        let result: string | null;
 
         if (registering){
             result = onRegister({ name, email });
@@ -31,7 +32,7 @@ export default function AccountAccess({ onRegister, onSignIn }: AccountAccessPro
     }
 
     return (
-        <form onSubmit={ handleSubmit } className="flex max-w-lg flex-col gap-4">
+        <form className="flex max-w-lg flex-col gap-4" onSubmit={ handleSubmit }>
             <h2 className="text-xl font-semibold">
                 { registering ? "Create local account" : "Sign in locally" }
             </h2>
@@ -42,8 +43,8 @@ export default function AccountAccess({ onRegister, onSignIn }: AccountAccessPro
                         Name
 
                         <input type="text" required value={ name }
-                            onChange={ e => setName(e.target.value) }
                             className="rounded-md border border-slate-600 bg-slate-900 p-3"
+                            onChange={ e => setName(e.target.value) }
                         />
                     </label>
                 )
@@ -52,7 +53,7 @@ export default function AccountAccess({ onRegister, onSignIn }: AccountAccessPro
             <label className="flex flex-col gap-2">
                 Email
 
-                <input type="email" required value={ email } className="rounded-md border 
+                <input type="email" required value={ email } className="rounded-md border
                 border-slate-600 bg-slate-900 p-3" onChange={ e => setEmail(e.target.value) }/>
             </label>
 
@@ -60,11 +61,9 @@ export default function AccountAccess({ onRegister, onSignIn }: AccountAccessPro
                 { registering ? "Register" : "Sign in" }
             </button>
 
-            <button type="button" className="text-left text-amber-400 hover:underline" onClick={ toggleRegistering } >
+            <button type="button" className="text-left text-amber-400 hover:underline" onClick={ toggleRegistering }>
                 {
-                    registering
-                        ? "Already have a local account? Sign in"
-                        : "Create a local account"
+                    registering ? "Already have a local account? Sign in" : "Create a local account"
                 }
             </button>
 

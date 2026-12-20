@@ -8,6 +8,7 @@ type NavbarProps = {
 export default function Navbar({ savedCount }: NavbarProps){
     const { pathname } = useRouter();
 
+    // treat movie details as part of the Discover section
     const activePath = pathname.startsWith("/movies/") ? "/discover" : pathname;
 
     const links = [
@@ -18,7 +19,7 @@ export default function Navbar({ savedCount }: NavbarProps){
     ];
 
     return (
-        <header className="flex flex-col items-start gap-3 border-b border-slate-700 bg-slate-900 px-[5%] py-5 
+        <header className="flex flex-col items-start gap-3 border-b border-slate-700 bg-slate-900 px-[5%] py-5
         sm:flex-row sm:items-center sm:justify-between">
 
             <Link href="/" className="text-2xl font-extrabold text-amber-400">
@@ -28,9 +29,10 @@ export default function Navbar({ savedCount }: NavbarProps){
             <nav className="flex flex-wrap gap-4 sm:gap-5" aria-label="Main navigation">
                 {
                     links.map(({ href, label }) => (
-                        <Link key={href} href={href} className={activePath === href ? 
-                        "font-semibold text-amber-400" : "hover:text-amber-300" }>
-                            {label}
+                        <Link key={ href } href={ href }
+                        className={ activePath === href ? "font-semibold text-amber-400" : "hover:text-amber-300" }
+                        aria-current={ pathname === href ? "page" : undefined }>
+                            { label }
                         </Link>
                     ))
                 }
