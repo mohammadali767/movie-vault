@@ -5,13 +5,13 @@ import PageSection from "../components/PageSection";
 import AccountAccess from "../components/AccountAccess";
 import ConfirmDialog from "../components/ConfirmDialog";
 
-export default function Account({ 
-    profile, ready, onSaveProfile, 
-    onDeleteAccount, onRegister, onSignIn, onSignOut, 
+export default function Account({
+    profile, ready, onSaveProfile,
+    onDeleteAccount, onRegister, onSignIn, onSignOut,
 }: AccountProps){
 
     const [ showDialog, setShowDialog ] = useState(false);
-    const [ formKey, setFormKey ] = useState(0); // used to reset the state for the ProfileComponent
+    const [ formKey, setFormKey ] = useState(0); // used to reset the profile form after account deletion
 
     const handleDeleteAccount = () => {
         onDeleteAccount();
@@ -19,6 +19,7 @@ export default function Account({
         setFormKey(previousKey => previousKey + 1);
     }
 
+    // wait for the saved session before showing registration or account settings
     if (!ready){
         return (
             <p role="status">
@@ -30,7 +31,7 @@ export default function Account({
 
         return (
             <PageSection>
-                <AccountAccess onRegister={onRegister} onSignIn={onSignIn}/>
+                <AccountAccess onRegister={ onRegister } onSignIn={ onSignIn }/>
             </PageSection>
         );
     }
@@ -47,10 +48,10 @@ export default function Account({
             </p>
 
             <button type="button" className="text-amber-400 hover:underline"
-            onClick={() => { 
-                onSignOut(); 
-                setShowDialog(false); 
-            }}>
+            onClick={ () => {
+                onSignOut();
+                setShowDialog(false);
+            } }>
                 Sign out
             </button>
 
@@ -62,7 +63,7 @@ export default function Account({
                 </PageSection.Header>
 
                 <PageSection.Body>
-                    <ProfileForm key={formKey} profile={profile} onSave={onSaveProfile}
+                    <ProfileForm key={ formKey } profile={ profile } onSave={ onSaveProfile }
                     />
                 </PageSection.Body>
             </PageSection>
@@ -82,8 +83,8 @@ export default function Account({
                             </p>
 
                             <div>
-                                <button type="button" className="cursor-pointer rounded-lg bg-red-700 px-4 py-2.5 
-                                font-bold text-white hover:bg-red-600" onClick={() => setShowDialog(true)}>
+                                <button type="button" className="cursor-pointer rounded-lg bg-red-700 px-4 py-2.5
+                                font-bold text-white hover:bg-red-600" onClick={ () => setShowDialog(true) }>
                                     Delete account
                                 </button>
                             </div>
@@ -94,7 +95,7 @@ export default function Account({
 
             {
                 showDialog && (
-                    <ConfirmDialog onCancel={() => setShowDialog(false)} onConfirm={handleDeleteAccount}/>
+                    <ConfirmDialog onCancel={ () => setShowDialog(false) } onConfirm={ handleDeleteAccount }/>
                 )
             }
         </>

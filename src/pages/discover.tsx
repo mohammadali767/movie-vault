@@ -28,6 +28,7 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
     const [ error, setError ] = useState("");
     const [ attempt, setAttempt ] = useState(0);
 
+    // debounce filter changes and cancel requests when the search or page changes
     useEffect(() => {
         const controller = new AbortController();
 
@@ -53,6 +54,7 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
             });
         }, 400);
 
+        // clear pending timers and prevent outdated results from updating state
         return () => {
             clearTimeout(timer);
             controller.abort();
@@ -60,15 +62,18 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
 
     }, [ filters, page, attempt ]);
 
+    // handleFilterChange updates the filters and resets the results to the first page
     function handleFilterChange(value: Filters){
         setFilters(value);
         setPage(1);
     }
 
+    // retry increments the attempt counter to repeat the request with the same filters
     function retry(){
         setAttempt(previous => previous + 1);
     }
 
+    // showFilterNotice indicates whether genre or rating filters are applied to title search results
     const showFilterNotice = filters.query.trim() && (filters.genre || filters.rating !== "0");
 
     return (
@@ -88,7 +93,7 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
             {
                 !loading && !error && (
                     <>
-                        <p>
+                        <p role="status">
                             { movies.length } movies on this page
                         </p>
 

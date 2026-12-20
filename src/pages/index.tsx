@@ -4,7 +4,7 @@ import MovieSection from "../components/MovieSection";
 import PageSection from "../components/PageSection";
 
 export default function Home({ savedIds, onToggle }: WatchlistProps){
-  
+
   return (
     <>
       <PageSection>
@@ -29,7 +29,7 @@ export default function Home({ savedIds, onToggle }: WatchlistProps){
       </PageSection>
 
        <MovieSection mode="trending" title="Trending this week" savedIds={ savedIds } onToggle={ onToggle }/>
-       
+
        <MovieSection mode="popular" title="Popular movies" savedIds={ savedIds } onToggle={ onToggle }/>
     </>
   );
