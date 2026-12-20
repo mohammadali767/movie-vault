@@ -73,18 +73,14 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
         setAttempt(previous => previous + 1);
     }
 
-    // showFilterNotice indicates whether genre or rating filters are applied to title search results
-    const showFilterNotice = filters.query.trim() && (filters.genre || filters.rating !== "0");
-
     return (
         <>
             <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
                 Discover movies
             </h1>
 
-            <MovieFilters filters={ filters } genres={ Object.keys(genres).sort() }
-                years={ years } onChange={ handleFilterChange }
-            />
+            <MovieFilters filters={ filters } genres={ genres } 
+            years={ years } onChange={ handleFilterChange }/>
 
             <RequestStatus loading={ loading } error={ error }
                 onRetry={ retry }
@@ -96,16 +92,6 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
                         <p role="status">
                             { movies.length } movies on this page
                         </p>
-
-                        {
-                            showFilterNotice && (
-                                <p className="text-sm text-slate-400">
-                                    Genre and rating filters apply to each
-                                    page of title search results. Other pages
-                                    may contain matches.
-                                </p>
-                            )
-                        }
 
                         <MovieGrid movies={ movies } savedIds={ savedIds } onToggle={ onToggle }/>
 

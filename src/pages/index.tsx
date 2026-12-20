@@ -28,9 +28,9 @@ export default function Home({ savedIds, onToggle }: WatchlistProps){
         </PageSection.Body>
       </PageSection>
 
-       <MovieSection mode="trending" title="Trending this week" savedIds={ savedIds } onToggle={ onToggle }/>
-
-       <MovieSection mode="popular" title="Popular movies" savedIds={ savedIds } onToggle={ onToggle }/>
+       <MovieSection mode="featured" title="Featured movies"savedIds={ savedIds } onToggle={ onToggle }/>
+       
+       <MovieSection mode="topRated" title="Top-rated movies" savedIds={ savedIds } onToggle={ onToggle }/>
     </>
   );
 }
