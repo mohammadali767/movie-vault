@@ -1,37 +1,47 @@
-import type { Filters } from '../types';
-import { movies } from './movies';
+import type { Filters } from "../types";
+import { movieSchema, pageSchema } from "./validation";
 
-// Note that the data source will be replaced by an external movie API in phase 3
+// request sends a request to our own API routes instead of contacting TMDB directly
+async function request(path: string, signal?: AbortSignal): Promise<unknown>{
+    const response = await fetch(`/api/movies${path}`, { signal });
 
+    // throw an error if the server returns an unsuccessful HTTP response
+    if (!response.ok){
+        const message = response.status === 404
+            ? "Movie not found"
+            : "Unable to load movies. Please try again";
 
-// helper function that returns all the mock movies
-export function getMovies(){
-    return movies;
+        throw new Error(message);
+    }
+
+    return response.json();
 }
 
-// helper function that returns a mock movie by id
-export function getMovieById(id: string | string[] | undefined){
-    return movies.find(movie => String(movie.id) === id);
+// getMovies retrieves and validates a collection of popular or trending movies
+export async function getMovies(mode: "popular" | "trending", signal?: AbortSignal){
+    const data = await request(`?mode=${mode}`, signal);
+    const validatedData = pageSchema.parse(data);
+
+    return validatedData.movies;
 }
 
-// helper function that searches through the mock movies with the provided filters
-export function searchMovies(filters: Filters){
-    const query = filters.query.trim().toLowerCase();
+// getMovieById retrieves and validates an individual movie using its ID
+export async function getMovieById(id: string, signal?: AbortSignal){
+    const data = await request(`/${encodeURIComponent(id)}`, signal);
 
-    return movies.filter(movie => {
+    return movieSchema.parse(data);
+}
 
-        // filter the movies based on the filters config
-
-        const searchableText = `${movie.title} ${movie.overview}`.toLowerCase();
-
-        const matchesQuery = searchableText.includes(query);
-
-        const matchesGenre = filters.genre === "" || movie.genre === filters.genre;
-
-        const matchesYear = filters.year === "" || movie.year === Number(filters.year);
-
-        const matchesRating = movie.rating >= Number(filters.rating);
-
-        return matchesQuery && matchesGenre && matchesYear && matchesRating;
+// searchMovies retrieves movies matching the selected filters and page number
+export async function searchMovies(filters: Filters, page: number, signal?: AbortSignal){
+    // convert the filters and page number into URL query parameters
+    const params = new URLSearchParams({
+        ...filters,
+        page: String(page)
     });
+
+    const data = await request(`?${params}`, signal);
+
+    // validate the response before returning it to the Discover page
+    return pageSchema.parse(data);
 }
