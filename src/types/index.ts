@@ -8,7 +8,6 @@ export type Movie = {
     year: number | null;
     rating: number;
     overview: string;
-    posterPath: string | null;
 };
 
 // Filters represents the search and filtering criteria selected by the user
