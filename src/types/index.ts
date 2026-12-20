@@ -1,6 +1,6 @@
+// This module contains common types used throughout the application
 
-// This module consists of common types used by the whole app
-
+// Movie represents normalized movie data used by API responses, components and watchlists
 export type Movie = {
     id: number;
     title: string;
@@ -11,6 +11,7 @@ export type Movie = {
     posterPath: string | null;
 };
 
+// Filters represents the search and filtering criteria selected by the user
 export type Filters = {
     query: string;
     genre: string;
@@ -18,21 +19,27 @@ export type Filters = {
     rating: string;
 };
 
+// Profile represents the user's basic account information
 export type Profile = {
     name: string;
     email: string;
 };
 
-export type LocalAccount = Profile & { 
-    movies: Movie[] 
+// LocalAccount extends Profile by including the user's personal watchlist
+export type LocalAccount = Profile & {
+    movies: Movie[]
 };
 
+// WatchlistProps defines the shared watchlist state and callback passed to pages
 export type WatchlistProps = {
     savedIds: number[];
     savedMovies: Movie[];
     onToggle: (movie: Movie) => void;
 };
 
+// AccountProps defines the shared account state and account management callbacks
+//
+// Callbacks that perform validation return an error message or null on success
 export type AccountProps = {
     profile: Profile | null;
     ready: boolean;
@@ -43,4 +50,5 @@ export type AccountProps = {
     onDeleteAccount: () => void;
 };
 
+// SharedPageProps combines watchlist and account props passed down from App
 export type SharedPageProps = WatchlistProps & AccountProps;
