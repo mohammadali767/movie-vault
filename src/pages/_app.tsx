@@ -1,10 +1,10 @@
 import type { AppProps } from "next/app";
-import type { Movie, Profile, LocalAccount } from "../types";
+import type { Movie, Profile, LocalAccount } from "@/types/index";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { profileSchema, storageSchema, emailSchema } from "../data/validation";
-import Layout from "../components/Layout";
-import "../styles/globals.css";
+import { profileSchema, storageSchema, emailSchema } from "@/data/validation";
+import Layout from "@/components/Layout";
+import "@/styles/globals.css";
 
 // LocalData represents the accounts and active session stored in the browser
 type LocalData = {

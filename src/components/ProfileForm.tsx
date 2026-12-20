@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { profileSchema } from "../data/validation";
-import type { Profile } from "../types";
+import { profileSchema } from "@/data/validation";
+import type { Profile } from "@/types/index";
 
 type ProfileFormProps = {
     profile: Profile | null;

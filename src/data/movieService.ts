@@ -1,5 +1,5 @@
-import type { Filters } from "../types";
-import { movieSchema, pageSchema } from "./validation";
+import type { Filters } from "@/types/index";
+import { movieSchema, pageSchema } from "@/data/validation";
 
 // request sends an HTTP request to the application's movie API
 async function request(path: string, signal?: AbortSignal): Promise<unknown>{

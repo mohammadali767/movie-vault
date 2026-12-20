@@ -1,7 +1,7 @@
 import type { Movie } from "../types";
 import Link from "next/link";
-import MoviePoster from "./MoviePoster";
-import WatchlistButton from "./WatchlistButton";
+import MoviePoster from "@/components/MoviePoster";
+import WatchlistButton from "@/components/WatchlistButton";
 
 type MovieCardProps = {
     movie: Movie;

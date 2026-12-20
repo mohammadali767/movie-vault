@@ -1,13 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import * as z from "zod";
-import { movies } from "../../../data/movies";
-import { genres } from "../../../data/genres";
+import { movies } from "@/data/movies";
+import { genres } from "@/data/genres";
 
 // pageSize defines the maximum number of movies displayed on each results page
 const pageSize = 12;
 
 // collectionSize defines the number of movies displayed in each homepage section
-const collectionSize = 6;
+const collectionSize = 4;
 
 // querySchema validates supported movie filters and pagination parameters
 const querySchema = z.object({

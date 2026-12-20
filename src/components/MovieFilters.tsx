@@ -1,4 +1,4 @@
-import type { Filters } from "../types";
+import type { Filters } from "@/types/index";
 
 type MovieFiltersProps = {
     filters: Filters;

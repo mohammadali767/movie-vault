@@ -1,4 +1,4 @@
-import type { Movie } from "../types";
+import type { Movie } from "@/types/index";
 
 // movies contains the local anime catalog used by the application API routes
 export const movies: Movie[] = [

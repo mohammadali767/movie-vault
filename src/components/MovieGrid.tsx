@@ -1,5 +1,5 @@
-import type { Movie, WatchlistProps } from "../types";
-import MovieCard from "./MovieCard";
+import type { Movie, WatchlistProps } from "@/types/index";
+import MovieCard from "@/components/MovieCard";
 
 type MovieGridProps = Pick<WatchlistProps, "savedIds" | "onToggle"> & {
   movies: Movie[];

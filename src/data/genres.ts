@@ -1,4 +1,4 @@
-import { movies } from "./movies";
+import { movies } from "@/data/movies";
 
 // genres contains all unique genre names available in the local movie catalog
 export const genres = [

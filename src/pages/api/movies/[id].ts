@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import * as z from "zod";
-import { movies } from "../../../data/movies";
+import { movies } from "@/data/movies";
 
 // handler validates the movie ID and retrieves the corresponding movie from the local catalog
 export default function handler(req: NextApiRequest, res: NextApiResponse){

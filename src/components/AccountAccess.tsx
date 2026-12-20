@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import type { AccountProps } from "../types";
+import type { AccountProps } from "@/types/index";
 
 type AccountAccessProps = Pick<AccountProps, "onRegister" | "onSignIn">;
 

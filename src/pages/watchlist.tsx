@@ -1,6 +1,6 @@
 import type { WatchlistProps } from "../types";
 import Link from "next/link";
-import MovieGrid from "../components/MovieGrid";
+import MovieGrid from "@/components/MovieGrid";
 
 export default function Watchlist({ savedIds, savedMovies, onToggle }: WatchlistProps){
 

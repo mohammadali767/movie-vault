@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import type { Movie, WatchlistProps } from "../types";
-import { getMovies } from "../data/movieService";
-import MovieGrid from "./MovieGrid";
-import RequestStatus from "./RequestStatus";
+import type { Movie, WatchlistProps } from "@/types/index";
+import { getMovies } from "@/data/movieService";
+import MovieGrid from "@/components/MovieGrid";
+import RequestStatus from "@/components/RequestStatus";
 
 type MovieSectionProps = Pick<WatchlistProps, "savedIds" | "onToggle"> & {
     mode: "featured" | "topRated";
@@ -25,7 +25,7 @@ export default function MovieSection({ mode, title, savedIds, onToggle }: MovieS
 
         getMovies(mode, controller.signal).then(data => {
             if (!controller.signal.aborted){
-                setMovies(data.slice(0, 4));
+                setMovies(data);
             }
 
         }).catch(error => {

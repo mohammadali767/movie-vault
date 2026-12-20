@@ -1,17 +1,22 @@
 import type { WatchlistProps, Filters, Movie } from "../types";
 import { useEffect, useState } from "react";
-import { searchMovies } from "../data/movieService";
-import { genres } from "../data/genres";
-import MovieFilters from "../components/MovieFilters";
-import MovieGrid from "../components/MovieGrid";
-import RequestStatus from "../components/RequestStatus";
+import { searchMovies } from "@/data/movieService";
+import { genres } from "@/data/genres";
+import MovieFilters from "@/components/MovieFilters";
+import MovieGrid from "@/components/MovieGrid";
+import RequestStatus from "@/components/RequestStatus";
+import { movies } from "@/data/movies";
 
 const currentYear = new Date().getFullYear();
 
-const years = Array.from(
-    { length: currentYear - 1879 },
-    (_, i) => currentYear - i
-);
+// years contains all available release years in descending order
+export const years = [
+    ...new Set(
+        movies.map(movie => movie.year).filter(
+            (year): year is number => year !== null
+        )
+    )
+].sort((a, b) => b - a);
 
 export default function Discover({ savedIds, onToggle }: WatchlistProps){
     const [ filters, setFilters ] = useState<Filters>({

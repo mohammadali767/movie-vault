@@ -1,11 +1,11 @@
-import type { WatchlistProps, Movie } from "../../types";
+import type { WatchlistProps, Movie } from "@/types/index";
 import { useEffect, useState } from "react";
-import RequestStatus from "../../components/RequestStatus";
+import RequestStatus from "@/components/RequestStatus";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { getMovieById } from "../../data/movieService";
-import MoviePoster from "../../components/MoviePoster";
-import WatchlistButton from "../../components/WatchlistButton";
+import { getMovieById } from "@/data/movieService";
+import MoviePoster from "@/components/MoviePoster";
+import WatchlistButton from "@/components/WatchlistButton";
 
 export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
     const router = useRouter();

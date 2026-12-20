@@ -1,8 +1,8 @@
+
 type WatchlistButtonProps = {
     saved: boolean;
     onToggle: () => void;
 }
-
 
 export default function WatchlistButton({ saved, onToggle }: WatchlistButtonProps){
     // use the saved state to choose the label and styling of the watchlist action

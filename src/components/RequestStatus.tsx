@@ -1,9 +1,9 @@
+
 type RequestStatusProps = {
     loading: boolean;
     error: string;
     onRetry: () => void
 };
-
 
 export default function RequestStatus({ loading, error, onRetry }: RequestStatusProps){
     

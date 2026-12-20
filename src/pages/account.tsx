@@ -1,9 +1,9 @@
 import type { AccountProps } from "../types";
 import { useState } from "react";
-import ProfileForm from "../components/ProfileForm";
-import PageSection from "../components/PageSection";
-import AccountAccess from "../components/AccountAccess";
-import ConfirmDialog from "../components/ConfirmDialog";
+import ProfileForm from "@/components/ProfileForm";
+import PageSection from "@/components/PageSection";
+import AccountAccess from "@/components/AccountAccess";
+import ConfirmDialog from "@/components/ConfirmDialog";
 
 export default function Account({
     profile, ready, onSaveProfile,

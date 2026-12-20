@@ -1,7 +1,7 @@
 import type { WatchlistProps } from "../types";
 import Link from "next/link";
-import MovieSection from "../components/MovieSection";
-import PageSection from "../components/PageSection";
+import MovieSection from "@/components/MovieSection";
+import PageSection from "@/components/PageSection";
 
 export default function Home({ savedIds, onToggle }: WatchlistProps){
 
@@ -28,8 +28,8 @@ export default function Home({ savedIds, onToggle }: WatchlistProps){
         </PageSection.Body>
       </PageSection>
 
-       <MovieSection mode="featured" title="Featured movies"savedIds={ savedIds } onToggle={ onToggle }/>
-       
+       <MovieSection mode="featured" title="Featured movies" savedIds={ savedIds } onToggle={ onToggle }/>
+
        <MovieSection mode="topRated" title="Top-rated movies" savedIds={ savedIds } onToggle={ onToggle }/>
     </>
   );
