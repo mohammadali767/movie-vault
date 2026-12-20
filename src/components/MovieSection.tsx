@@ -5,7 +5,7 @@ import MovieGrid from "./MovieGrid";
 import RequestStatus from "./RequestStatus";
 
 type MovieSectionProps = Pick<WatchlistProps, "savedIds" | "onToggle"> & {
-    mode: "popular" | "trending";
+    mode: "featured" | "topRated";
     title: string;
 };
 
