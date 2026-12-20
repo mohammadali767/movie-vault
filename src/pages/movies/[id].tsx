@@ -17,20 +17,21 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
 
     const id = router.query.id;
 
+    // wait for the dynamic route and cancel stale detail requests on navigation
     useEffect(() => {
         if (!router.isReady){
             return;
         }
         const controller = new AbortController();
 
-        setLoading(true); 
-        setError(""); 
+        setLoading(true);
+        setError("");
         setMovie(null);
-        
-        if (typeof id !== 'string'){ 
-            setLoading(false); 
+
+        if (typeof id !== "string"){
+            setLoading(false);
             return;
-        
+
         }
 
         getMovieById(id, controller.signal).then(data => {
@@ -38,7 +39,7 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
                 setMovie(data);
             }
         }).catch(error => {
-            if (!controller.signal.aborted && error.message !== 'Movie not found'){ 
+            if (!controller.signal.aborted && error.message !== "Movie not found"){
                 setError(error.message);
             }
         }).finally(() => {
@@ -51,12 +52,13 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
 
     }, [ router.isReady, id, attempt ]);
 
-    if (loading || error){ 
+    if (loading || error){
         return (
-            <RequestStatus loading={loading} error={error} onRetry={() => setAttempt(n => n + 1)}/>
+            <RequestStatus loading={ loading } error={ error } onRetry={ () => setAttempt(n => n + 1) }/>
         );
     }
 
+    // a missing movie is shown separately from a network or validation error
     if (!movie) {
         return (
             <>
@@ -80,19 +82,19 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
             </Link>
 
             <section className="mt-6 grid gap-8 md:grid-cols-[1fr_2fr]">
-                <MoviePoster movie={movie}/>
+                <MoviePoster movie={ movie }/>
 
                 <div className="space-y-4">
                     <h1 className="text-3xl font-bold leading-tight sm:text-5xl">
-                        {movie.title}
+                        { movie.title }
                     </h1>
 
                     <p>
-                        {movie.year ?? "Unknown year"} · {movie.genre}
+                        { movie.year ?? "Unknown year" } · { movie.genre }
                     </p>
 
                     <p className="text-amber-400">
-                        ★ {movie.rating.toFixed(1)}
+                        ★ { movie.rating.toFixed(1) }
                     </p>
 
                     <h2 className="text-xl font-semibold">
@@ -100,10 +102,10 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
                     </h2>
 
                     <p>
-                        {movie.overview}
+                        { movie.overview }
                     </p>
 
-                    <WatchlistButton saved={saved} onToggle={() => onToggle(movie)}/>
+                    <WatchlistButton saved={ saved } onToggle={ () => onToggle(movie) }/>
                 </div>
             </section>
         </>
