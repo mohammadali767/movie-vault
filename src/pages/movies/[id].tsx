@@ -1,4 +1,6 @@
-import type { WatchlistProps } from "../../types";
+import type { WatchlistProps, Movie } from "../../types";
+import { useEffect, useState } from "react";
+import RequestStatus from "../../components/RequestStatus";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { getMovieById } from "../../data/movieService";
@@ -8,13 +10,52 @@ import WatchlistButton from "../../components/WatchlistButton";
 export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
     const router = useRouter();
 
-    if (!router.isReady) {
-        return <p className="text-xl"> Loading... </p>;
+    const [ movie, setMovie ] = useState<Movie | null>(null);
+    const [ loading, setLoading ] = useState(true);
+    const [ error, setError ] = useState("");
+    const [ attempt, setAttempt ] = useState(0);
+
+    const id = router.query.id;
+
+    useEffect(() => {
+        if (!router.isReady){
+            return;
+        }
+        const controller = new AbortController();
+
+        setLoading(true); 
+        setError(""); 
+        setMovie(null);
+        
+        if (typeof id !== 'string'){ 
+            setLoading(false); 
+            return;
+        
+        }
+
+        getMovieById(id, controller.signal).then(data => {
+            if (!controller.signal.aborted){
+                setMovie(data);
+            }
+        }).catch(error => {
+            if (!controller.signal.aborted && error.message !== 'Movie not found'){ 
+                setError(error.message);
+            }
+        }).finally(() => {
+            if (!controller.signal.aborted){
+                setLoading(false);
+            }
+        });
+
+        return () => controller.abort();
+
+    }, [ router.isReady, id, attempt ]);
+
+    if (loading || error){ 
+        return (
+            <RequestStatus loading={loading} error={error} onRetry={() => setAttempt(n => n + 1)}/>
+        );
     }
-
-    const movieId = router.query.id;
-
-    const movie = getMovieById(movieId);
 
     if (!movie) {
         return (
@@ -47,7 +88,7 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
                     </h1>
 
                     <p>
-                        {movie.year} · {movie.genre}
+                        {movie.year ?? "Unknown year"} · {movie.genre}
                     </p>
 
                     <p className="text-amber-400">
@@ -62,7 +103,7 @@ export default function MovieDetails({ savedIds, onToggle }: WatchlistProps){
                         {movie.overview}
                     </p>
 
-                    <WatchlistButton saved={saved} onToggle={() => onToggle(movie.id)}/>
+                    <WatchlistButton saved={saved} onToggle={() => onToggle(movie)}/>
                 </div>
             </section>
         </>

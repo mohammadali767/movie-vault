@@ -1,10 +1,14 @@
-import type { AccountProps } from '../types';
-import { useState } from 'react';
-import ProfileForm from '../components/ProfileForm';
-import PageSection from '../components/PageSection';
-import ConfirmDialog from '@/components/ConfirmDialog';
+import type { AccountProps } from "../types";
+import { useState } from "react";
+import ProfileForm from "../components/ProfileForm";
+import PageSection from "../components/PageSection";
+import AccountAccess from "../components/AccountAccess";
+import ConfirmDialog from "../components/ConfirmDialog";
 
-export default function Account({ profile, onSaveProfile, onDeleteAccount, }: AccountProps){
+export default function Account({ 
+    profile, ready, onSaveProfile, 
+    onDeleteAccount, onRegister, onSignIn, onSignOut, 
+}: AccountProps){
 
     const [ showDialog, setShowDialog ] = useState(false);
     const [ formKey, setFormKey ] = useState(0); // used to reset the state for the ProfileComponent
@@ -13,6 +17,22 @@ export default function Account({ profile, onSaveProfile, onDeleteAccount, }: Ac
         onDeleteAccount();
         setShowDialog(false);
         setFormKey(previousKey => previousKey + 1);
+    }
+
+    if (!ready){
+        return (
+            <p role="status">
+                Loading your profile...
+            </p>
+        )
+    }
+    if (!profile){
+
+        return (
+            <PageSection>
+                <AccountAccess onRegister={onRegister} onSignIn={onSignIn}/>
+            </PageSection>
+        );
     }
 
     return (
@@ -26,6 +46,14 @@ export default function Account({ profile, onSaveProfile, onDeleteAccount, }: Ac
                 in this browser.
             </p>
 
+            <button type="button" className="text-amber-400 hover:underline"
+            onClick={() => { 
+                onSignOut(); 
+                setShowDialog(false); 
+            }}>
+                Sign out
+            </button>
+
             <PageSection>
                 <PageSection.Header>
                     <h2 className="text-xl font-semibold">
@@ -34,10 +62,7 @@ export default function Account({ profile, onSaveProfile, onDeleteAccount, }: Ac
                 </PageSection.Header>
 
                 <PageSection.Body>
-                    <ProfileForm
-                        key={formKey}
-                        profile={profile}
-                        onSave={onSaveProfile}
+                    <ProfileForm key={formKey} profile={profile} onSave={onSaveProfile}
                     />
                 </PageSection.Body>
             </PageSection>

@@ -1,25 +1,75 @@
-import type { WatchlistProps, Filters } from "../types";
-import { useState } from "react";
-import { getMovies, searchMovies } from "../data/movieService";
+import type { WatchlistProps, Filters, Movie } from "../types";
+import { useEffect, useState } from "react";
+import { searchMovies } from "../data/movieService";
+import { genres } from "../data/genres";
 import MovieFilters from "../components/MovieFilters";
 import MovieGrid from "../components/MovieGrid";
+import RequestStatus from "../components/RequestStatus";
+
+const currentYear = new Date().getFullYear();
+
+const years = Array.from(
+    { length: currentYear - 1879 },
+    (_, i) => currentYear - i
+);
 
 export default function Discover({ savedIds, onToggle }: WatchlistProps){
-
-    const [filters, setFilters] = useState<Filters>({
+    const [ filters, setFilters ] = useState<Filters>({
         query: "",
         genre: "",
         year: "",
-        rating: "0",
+        rating: "0"
     });
 
-    const movies = getMovies();
+    const [ page, setPage ] = useState(1);
+    const [ totalPages, setTotalPages ] = useState(0);
+    const [ movies, setMovies ] = useState<Movie[]>([]);
+    const [ loading, setLoading ] = useState(true);
+    const [ error, setError ] = useState("");
+    const [ attempt, setAttempt ] = useState(0);
 
-    const genres = [ ...new Set(movies.map(movie => movie.genre)), ].sort();
+    useEffect(() => {
+        const controller = new AbortController();
 
-    const years = [ ...new Set(movies.map(movie => movie.year)), ].sort((a, b) => b - a);
+        setLoading(true);
+        setError("");
 
-    const filteredMovies = searchMovies(filters);
+        const timer = setTimeout(() => {
+            searchMovies(filters, page, controller.signal).then(data => {
+                if (controller.signal.aborted){
+                    return;
+                }
+                setMovies(data.movies);
+
+                setTotalPages(data.totalPages);
+            }).catch(error => {
+                if (!controller.signal.aborted){
+                    setError(error.message);
+                }
+            }).finally(() => {
+                if (!controller.signal.aborted){
+                    setLoading(false);
+                }
+            });
+        }, 400);
+
+        return () => {
+            clearTimeout(timer);
+            controller.abort();
+        };
+
+    }, [ filters, page, attempt ]);
+
+    function handleFilterChange(value: Filters){
+        setFilters(value);
+        setPage(1);
+    }
+
+    function retry(){
+        setAttempt(previous => previous + 1);
+    }
+
+    const showFilterNotice = filters.query.trim() && (filters.genre || filters.rating !== "0");
 
     return (
         <>
@@ -27,13 +77,57 @@ export default function Discover({ savedIds, onToggle }: WatchlistProps){
                 Discover movies
             </h1>
 
-            <MovieFilters filters={filters} onChange={setFilters} genres={genres} years={years}/>
+            <MovieFilters filters={ filters } genres={ Object.keys(genres).sort() }
+                years={ years } onChange={ handleFilterChange }
+            />
 
-            <p role="status">
-                {filteredMovies.length} movies found
-            </p>
+            <RequestStatus loading={ loading } error={ error }
+                onRetry={ retry }
+            />
 
-            <MovieGrid movies={filteredMovies} savedIds={savedIds} onToggle={onToggle}/>
+            {
+                !loading && !error && (
+                    <>
+                        <p>
+                            { movies.length } movies on this page
+                        </p>
+
+                        {
+                            showFilterNotice && (
+                                <p className="text-sm text-slate-400">
+                                    Genre and rating filters apply to each
+                                    page of title search results. Other pages
+                                    may contain matches.
+                                </p>
+                            )
+                        }
+
+                        <MovieGrid movies={ movies } savedIds={ savedIds } onToggle={ onToggle }/>
+
+                        {
+                            totalPages > 1 && (
+                                <nav aria-label="Result pages"
+                                    className="flex flex-wrap items-center gap-4"
+                                >
+                                    <button className="rounded-lg border border-amber-400 px-4 py-2 disabled:opacity-40"
+                                    disabled={ page <= 1 } onClick={ () => setPage(p => p - 1) }>
+                                        Previous
+                                    </button>
+
+                                    <span>
+                                        Page { page } of { totalPages }
+                                    </span>
+
+                                    <button className="rounded-lg border border-amber-400 px-4 py-2 disabled:opacity-40"
+                                    disabled={ page >= totalPages } onClick={ () => setPage(p => p + 1) }>
+                                        Next
+                                    </button>
+                                </nav>
+                            )
+                        }
+                    </>
+                )
+            }
         </>
     );
 }
