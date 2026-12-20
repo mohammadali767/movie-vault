@@ -1,7 +1,7 @@
 import type { Filters } from "../types";
 import { movieSchema, pageSchema } from "./validation";
 
-// request sends a request to our own API routes instead of contacting TMDB directly
+// request sends an HTTP request to the application's movie API
 async function request(path: string, signal?: AbortSignal): Promise<unknown>{
     const response = await fetch(`/api/movies${path}`, { signal });
 
@@ -17,8 +17,8 @@ async function request(path: string, signal?: AbortSignal): Promise<unknown>{
     return response.json();
 }
 
-// getMovies retrieves and validates a collection of popular or trending movies
-export async function getMovies(mode: "popular" | "trending", signal?: AbortSignal){
+// getMovies retrieves and validates a collection of featured or top-rated movies
+export async function getMovies(mode: "featured" | "topRated", signal?: AbortSignal){
     const data = await request(`?mode=${mode}`, signal);
     const validatedData = pageSchema.parse(data);
 

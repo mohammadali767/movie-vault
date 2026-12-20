@@ -15,8 +15,8 @@ export const profileSchema = z.object({
     email: emailSchema,
 });
 
-// movieSchema validates normalized movie data used throughout the application.
-// Missing release years and poster paths are represented by null.
+// movieSchema validates movie data used throughout the application
+// Missing release years are represented by null
 // Movie ratings must be between 0 and 10
 export const movieSchema = z.object({
     id: z.number().int().positive(),
@@ -25,11 +25,10 @@ export const movieSchema = z.object({
     year: z.int().nullable(),
     rating: z.number().gte(0).lte(10),
     overview: z.string(),
-    posterPath: z.string().regex(/^\/[\w.-]+$/).nullable(),
 });
 
-// storageSchema validates account and session data retrieved from Local Storage.
-// Each account contains its own profile information and saved movies.
+// storageSchema validates account and session data retrieved from Local Storage
+// Each account contains its own profile information and saved movies
 // A null activeEmail indicates that the user is signed out
 export const storageSchema = z.object({
     accounts: z.array(
@@ -41,7 +40,7 @@ export const storageSchema = z.object({
     activeEmail: emailSchema.nullable(),
 });
 
-// pageSchema validates movie collection responses returned by our API endpoints.
+// pageSchema validates movie collection responses returned by our API endpoints
 // Each response contains a collection of movies and the total number of results pages
 export const pageSchema = z.object({
     movies: z.array(movieSchema),
